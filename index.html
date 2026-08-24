@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="M&A Trading — powierzchnie magazynowe i rozwiązania logistyczne na terenie województwa mazowieckiego.">
+  <title>M&A Trading | Powierzchnie magazynowe</title>
+
+  <style>
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0b0f14;
+      color: #ffffff;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 7%;
+      background: rgba(11, 15, 20, 0.90);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #242b34;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span { color: #ff7a00; }
+
+    nav a {
+      color: #d7dde5;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    nav a:hover { color: #ff7a00; }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 140px 7% 105px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(8,11,15,.95) 0%, rgba(8,11,15,.84) 48%, rgba(8,11,15,.30) 100%),
+        url("magazyn1.webp") center/cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 42%, rgba(255,122,0,.18), transparent 35%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+    }
+
+    .eyebrow {
+      color: #ff7a00;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: 72px;
+      line-height: 1.04;
+      margin: 20px 0;
+      max-width: 920px;
+    }
+
+    .hero h1 span { color: #ff7a00; }
+
+    .hero p {
+      color: #c2c8d0;
+      font-size: 20px;
+      line-height: 1.7;
+      max-width: 720px;
+    }
+
+    .hero-actions { margin-top: 34px; }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 28px;
+      background: #ff7a00;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 700;
+      margin-right: 10px;
+      transition: 0.25s;
+    }
+
+    .btn:hover { transform: translateY(-3px); }
+
+    .btn-outline {
+      background: rgba(13,17,23,.72);
+      border: 1px solid #58616c;
+    }
+
+    .stats {
+      width: 86%;
+      margin: -58px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #151b22;
+      border: 1px solid #262e38;
+      border-radius: 15px;
+      overflow: hidden;
+      position: relative;
+      z-index: 20;
+      box-shadow: 0 22px 60px rgba(0,0,0,.25);
+    }
+
+    .stat {
+      padding: 34px 18px;
+      text-align: center;
+      border-right: 1px solid #29323c;
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat strong {
+      display: block;
+      color: #ff7a00;
+      font-size: 31px;
+      margin-bottom: 7px;
+    }
+
+    .stat span {
+      color: #9aa5b1;
+      font-size: 14px;
+    }
+
+    section { padding: 105px 7%; }
+
+    .section-head {
+      max-width: 800px;
+      margin-bottom: 50px;
+    }
+
+    .section-head small {
+      color: #ff7a00;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 800;
+    }
+
+    .section-head h2 {
+      font-size: 46px;
+      margin: 13px 0;
+    }
+
+    .section-head p {
+      color: #9ca6b2;
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .photo-card {
+      background: #151b22;
+      border: 1px solid #28313b;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: .25s;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-7px);
+      border-color: #ff7a00;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-card .content { padding: 25px; }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 12px;
+      background: rgba(255,122,0,.13);
+      color: #ff7a00;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .photo-card h3 {
+      margin: 8px 0 10px;
+      font-size: 24px;
+    }
+
+    .photo-card p {
+      color: #9ca6b2;
+      line-height: 1.65;
+    }
+
+    .services { background: #10161d; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service,
+    .spec,
+    .partner-card,
+    .about-box,
+    .trust-card {
+      background: #151b22;
+      border: 1px solid #28313b;
+      border-radius: 14px;
+    }
+
+    .service { padding: 30px; }
+
+    .service-number {
+      color: #ff7a00;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .service h3 {
+      font-size: 23px;
+      margin: 15px 0;
+    }
+
+    .service p,
+    .spec p,
+    .about-box p,
+    .partner-card p,
+    .trust-card p {
+      color: #9ca6b2;
+      line-height: 1.7;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 20px;
+    }
+
+    .spec { padding: 28px; }
+
+    .spec-icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .process { background: #10161d; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 22px;
+    }
+
+    .step { padding: 20px; }
+
+    .step-number {
+      color: #ff7a00;
+      font-size: 54px;
+      font-weight: 900;
+    }
+
+    .step p {
+      color: #9ca6b2;
+      line-height: 1.6;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-box { padding: 42px; }
+
+    .about-box h3 {
+      font-size: 30px;
+      margin-top: 0;
+    }
+
+    .trust {
+      background: #0f141a;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 22px;
+    }
+
+    .trust-card { padding: 30px; }
+
+    .trust-card h3 {
+      margin-top: 0;
+      font-size: 22px;
+    }
+
+    .partners { background: #10161d; }
+
+    .partner-card {
+      max-width: 800px;
+      padding: 40px;
+    }
+
+    .partner-label {
+      color: #ff7a00;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .partner-card h3 {
+      font-size: 31px;
+      margin-bottom: 12px;
+    }
+
+    .faq { background: #0f141a; }
+
+    details {
+      max-width: 900px;
+      border-bottom: 1px solid #28313b;
+      padding: 21px 0;
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    details p {
+      color: #9ca6b2;
+      line-height: 1.7;
+    }
+
+    .contact {
+      text-align: center;
+      background: linear-gradient(135deg, #ff7300, #ff9a3d);
+    }
+
+    .contact h2 {
+      font-size: 50px;
+      margin: 0 0 12px;
+    }
+
+    .contact p { font-size: 19px; }
+
+    .contact .btn {
+      margin-top: 18px;
+      background: #11161c;
+    }
+
+    footer {
+      background: #080b0f;
+      color: #8a949f;
+      padding: 42px 7%;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+      align-items: end;
+    }
+
+    .footer-brand {
+      font-size: 24px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand span { color: #ff7a00; }
+
+    .footer-text {
+      max-width: 720px;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .company-data {
+      text-align: right;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #222a33;
+      margin-top: 28px;
+      padding-top: 22px;
+      font-size: 13px;
+      color: #626d78;
+    }
+
+    @media(max-width: 950px) {
+      nav { display: none; }
+      .hero h1 { font-size: 48px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .gallery-grid,
+      .services-grid,
+      .trust-grid { grid-template-columns: 1fr; }
+      .spec-grid,
+      .steps { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .company-data { text-align: left; }
+    }
+
+    @media(max-width: 560px) {
+      .stats,
+      .spec-grid,
+      .steps { grid-template-columns: 1fr; }
+      .hero { padding-left: 6%; padding-right: 6%; }
+      .hero h1 { font-size: 39px; }
+      .hero p { font-size: 17px; }
+      .section-head h2 { font-size: 35px; }
+    }
+  
+
+    .contact-box {
+      margin-top: 22px;
+      padding: 22px;
+      background: #151b22;
+      border: 1px solid #28313b;
+      border-radius: 14px;
+      line-height: 1.8;
+      color: #c5cbd3;
+    }
+    .contact-box strong { color: #fff; display:block; margin-bottom:8px; }
+    .contact-box a { color: #ff7a00; text-decoration: none; }
+    .contact-box a:hover { text-decoration: underline; }
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">M&A Trading</div>
+
+  <nav>
+    <a href="#obiekty">Obiekty</a>
+    <a href="#uslugi">Usługi</a>
+    <a href="#infrastruktura">Infrastruktura</a>
+    <a href="#onas">O nas</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Warehouse & Logistics</div>
+
+    <h1>
+      Powierzchnie magazynowe
+      dla Twojego <span>biznesu.</span>
+    </h1>
+
+    <p>
+      Udostępniamy powierzchnie magazynowe przeznaczone do składowania,
+      kompletacji, obsługi logistycznej i dystrybucji towarów.
+      Pomagamy dobrać odpowiedni format obiektu do charakteru działalności,
+      wielkości operacji i potrzeb transportowych.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#obiekty" class="btn">Zobacz obiekty</a>
+      <a href="#kontakt" class="btn btn-outline">Zapytaj o ofertę</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat">
+    <strong>15+</strong>
+    <span>obiektów magazynowych</span>
+  </div>
+
+  <div class="stat">
+    <strong>25 000 m²</strong>
+    <span>powierzchni</span>
+  </div>
+
+  <div class="stat">
+    <strong>24/7</strong>
+    <span>dostęp w wybranych obiektach</span>
+  </div>
+
+  <div class="stat">
+    <strong>Mazowieckie</strong>
+    <span>główny obszar działania</span>
+  </div>
+</div>
+
+<section id="obiekty">
+  <div class="section-head">
+    <small>Nasze obiekty</small>
+    <h2>Przykładowe powierzchnie magazynowe</h2>
+    <p>
+      Współpracujemy z obiektami o różnym profilu — od hal z rozbudowaną
+      infrastrukturą dokową po przestrzenie wewnętrzne przeznaczone do
+      magazynowania, sortowania i przygotowania towarów do wysyłki.
+    </p>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="photo-card">
+      <img src="magazyn1.webp" alt="Nowoczesny kompleks magazynowy">
+      <div class="content">
+        <span class="tag">Kompleks logistyczny</span>
+        <h3>Hala z dokami przeładunkowymi</h3>
+        <p>
+          Duży plac manewrowy, wygodny dojazd dla samochodów ciężarowych
+          oraz wiele stanowisk do sprawnej obsługi załadunku i rozładunku.
+        </p>
+      </div>
+    </div>
+
+    <div class="photo-card">
+      <img src="magazyn2.jpeg" alt="Magazyn z wieloma dokami">
+      <div class="content">
+        <span class="tag">Nowoczesny obiekt</span>
+        <h3>Magazyn do intensywnej logistyki</h3>
+        <p>
+          Rozwiązanie odpowiednie dla dystrybucji, obsługi większych wolumenów
+          i firm, które potrzebują sprawnej organizacji transportu.
+        </p>
+      </div>
+    </div>
+
+    <div class="photo-card">
+      <img src="magazyn3.jpeg" alt="Wnętrze magazynu">
+      <div class="content">
+        <span class="tag">Wnętrze hali</span>
+        <h3>Przestrzeń do składowania i kompletacji</h3>
+        <p>
+          Wysoka hala, przemysłowa posadzka i przestrzeń umożliwiająca
+          organizację regałów, stref roboczych oraz procesów kompletacyjnych.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="uslugi">
+  <div class="section-head">
+    <small>Usługi</small>
+    <h2>Więcej niż sama powierzchnia</h2>
+    <p>
+      W zależności od obiektu i potrzeb klienta możemy pomóc w organizacji
+      dodatkowych procesów związanych z magazynowaniem i logistyką.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service">
+      <div class="service-number">01</div>
+      <h3>Wynajem powierzchni</h3>
+      <p>Dobór magazynu o odpowiedniej powierzchni, wysokości i konfiguracji.</p>
+    </div>
+
+    <div class="service">
+      <div class="service-number">02</div>
+      <h3>Składowanie towarów</h3>
+      <p>Przestrzeń dla palet, kartonów, zapasów oraz różnych grup produktów.</p>
+    </div>
+
+    <div class="service">
+      <div class="service-number">03</div>
+      <h3>Kompletacja zamówień</h3>
+      <p>Organizacja zbiórki, sortowania i przygotowania towarów do wysyłki.</p>
+    </div>
+
+    <div class="service">
+      <div class="service-number">04</div>
+      <h3>Załadunek i rozładunek</h3>
+      <p>Obsługa procesów przyjęcia i wydania towaru na terenie obiektu.</p>
+    </div>
+
+    <div class="service">
+      <div class="service-number">05</div>
+      <h3>Cross-docking</h3>
+      <p>Sprawny przepływ towaru przez magazyn bez konieczności długiego składowania.</p>
+    </div>
+
+    <div class="service">
+      <div class="service-number">06</div>
+      <h3>Obsługa e-commerce</h3>
+      <p>Przestrzeń do przechowywania, pakowania i przygotowania zamówień internetowych.</p>
+    </div>
+  </div>
+</section>
+
+<section id="infrastruktura">
+  <div class="section-head">
+    <small>Infrastruktura</small>
+    <h2>Parametry, które mają znaczenie</h2>
+    <p>
+      Przy wyborze magazynu liczy się nie tylko metraż. Zwracamy uwagę również
+      na dostęp transportowy, doki, plac manewrowy, bezpieczeństwo i możliwość
+      organizacji pracy zgodnie z profilem działalności klienta.
+    </p>
+  </div>
+
+  <div class="spec-grid">
+    <div class="spec">
+      <div class="spec-icon">🚛</div>
+      <h3>Dojazd TIR</h3>
+      <p>Dogodny dojazd dla transportu ciężarowego i przestrzeń manewrowa.</p>
+    </div>
+
+    <div class="spec">
+      <div class="spec-icon">📦</div>
+      <h3>Doki przeładunkowe</h3>
+      <p>Możliwość sprawnego przyjmowania i wydawania większych partii towaru.</p>
+    </div>
+
+    <div class="spec">
+      <div class="spec-icon">📹</div>
+      <h3>Kontrola obiektu</h3>
+      <p>Monitoring i rozwiązania bezpieczeństwa zależne od konkretnej lokalizacji.</p>
+    </div>
+
+    <div class="spec">
+      <div class="spec-icon">🕐</div>
+      <h3>Dostęp 24/7</h3>
+      <p>W wybranych obiektach możliwa jest całodobowa organizacja pracy.</p>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="section-head">
+    <small>Współpraca</small>
+    <h2>Jak wygląda proces</h2>
+    <p>
+      Zależy nam na prostym i czytelnym procesie. Najpierw poznajemy potrzeby,
+      następnie dobieramy odpowiednie rozwiązania i organizujemy dalsze kroki.
+    </p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">01</div>
+      <h3>Kontakt</h3>
+      <p>Przekazujesz nam informacje o wymaganej powierzchni i lokalizacji.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">02</div>
+      <h3>Dobór obiektu</h3>
+      <p>Weryfikujemy dostępne opcje i dopasowujemy je do Twoich potrzeb.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">03</div>
+      <h3>Oględziny</h3>
+      <p>Umawiamy prezentację obiektu i omawiamy warunki techniczne.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">04</div>
+      <h3>Rozpoczęcie współpracy</h3>
+      <p>Po uzgodnieniu warunków organizujemy dostęp i rozpoczęcie korzystania z powierzchni.</p>
+    </div>
+  </div>
+</section>
+
+<section id="onas">
+  <div class="about-grid">
+    <div class="section-head">
+      <small>O nas</small>
+      <h2>M&A Trading</h2>
+      <p>
+        Koncentrujemy się na praktycznych rozwiązaniach dla firm, które potrzebują
+        powierzchni do magazynowania, dystrybucji i bieżącej obsługi logistycznej.
+      </p>
+    </div>
+
+    <div class="about-box">
+      <h3>Magazyn dopasowany do realnych potrzeb</h3>
+
+      <p>
+        Każdy biznes działa inaczej, dlatego nie ograniczamy się wyłącznie
+        do samego metrażu. Analizujemy również sposób dostaw, częstotliwość
+        operacji, wymagania dotyczące dostępu oraz układ przestrzeni.
+      </p>
+
+      <p>
+        Naszym celem jest znalezienie rozwiązania, które będzie wygodne
+        w codziennym użytkowaniu i pozwoli sprawnie rozwijać działalność.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="section-head">
+    <small>Nasze podejście</small>
+    <h2>Stawiamy na prostą współpracę</h2>
+    <p>
+      Dobra powierzchnia magazynowa powinna wspierać działalność klienta,
+      a nie ją komplikować. Dlatego skupiamy się na dostępności, praktycznych
+      parametrach i jasnej komunikacji na każdym etapie.
+    </p>
+  </div>
+
+  <div class="trust-grid">
+    <div class="trust-card">
+      <h3>Elastyczne podejście</h3>
+      <p>
+        Staramy się dobierać rozwiązania odpowiednie zarówno dla mniejszych firm,
+        jak i dla większych operacji logistycznych.
+      </p>
+    </div>
+
+    <div class="trust-card">
+      <h3>Praktyczna lokalizacja</h3>
+      <p>
+        Ważny jest dla nas wygodny dojazd, dostęp dla transportu oraz możliwość
+        sprawnej organizacji pracy na miejscu.
+      </p>
+    </div>
+
+    <div class="trust-card">
+      <h3>Kontakt i wsparcie</h3>
+      <p>
+        Na początku zbieramy najważniejsze informacje, aby ograniczyć liczbę
+        przypadkowych ofert i skupić się na rozwiązaniach rzeczywiście przydatnych.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="section-head">
+    <small>FAQ</small>
+    <h2>Najczęściej zadawane pytania</h2>
+  </div>
+
+  <details>
+    <summary>Czy można obejrzeć magazyn przed podjęciem decyzji?</summary>
+    <p>Tak. Dla odpowiedniego obiektu możemy uzgodnić termin wcześniejszych oględzin.</p>
+  </details>
+
+  <details>
+    <summary>Jakie powierzchnie są dostępne?</summary>
+    <p>Dostępność zależy od konkretnego obiektu. Zakres może obejmować zarówno mniejsze, jak i większe powierzchnie magazynowe.</p>
+  </details>
+
+  <details>
+    <summary>Czy możliwy jest najem długoterminowy?</summary>
+    <p>Tak. Warunki ustalane są indywidualnie w zależności od obiektu, powierzchni oraz potrzeb klienta.</p>
+  </details>
+
+  <details>
+    <summary>Czy możecie znaleźć obiekt pod intensywną logistykę?</summary>
+    <p>Tak. Przy doborze możemy uwzględnić m.in. liczbę doków, dojazd TIR, plac manewrowy i organizację pracy magazynowej.</p>
+  </details>
+</section>
+
+<section class="contact" id="kontakt">
+  <h2>Szukasz powierzchni magazynowej?</h2>
+  <p>Powiedz nam, jakiej powierzchni i lokalizacji potrzebujesz.</p>
+
+  <a href="tel:+48796212661" class="btn">
+    +48 796 212 661
+  </a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">M&A Trading</div>
+
+      <div class="footer-text">
+        Powierzchnie magazynowe i rozwiązania logistyczne dla firm
+        działających na terenie województwa mazowieckiego i okolic.
+        Informacje przedstawione na stronie mają charakter informacyjny,
+        a dostępność konkretnych obiektów i zakres usług mogą się zmieniać.
+      </div>
+    </div>
+
+    <div class="company-data">
+      <strong>Dane firmy</strong><br>
+      NIP: 7792402774<br>
+      REGON: 301984414<br>
+      Tel.: +48 796 212 661
+
+      <div class="contact-box">
+        <strong>Skontaktuj się z nami</strong>
+        Masz pytania dotyczące dostępnych powierzchni magazynowych lub warunków współpracy? Napisz lub skontaktuj się z nami przez komunikator.<br><br>
+        Telegram: <a href="https://t.me/+48794063786">+48 794 063 786</a><br>
+        WhatsApp: <a href="https://wa.me/48794063786">+48 794 063 786</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 M&A Trading. Wszelkie prawa zastrzeżone.
+  </div>
+</footer>
+
+</body>
+</html>
